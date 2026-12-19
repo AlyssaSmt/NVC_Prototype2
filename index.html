@@ -101,7 +101,7 @@
   <!-- Die Statusleiste ist nur Teil des Handyrahmens. -->
   <div class="status" aria-hidden="true"><span>9:30</span><i></i><b></b></div>
   <div class="tracks" aria-hidden="true"><i></i><i></i><i></i></div>
-  <progress id="progress" max="8" value="1" aria-label="Level progress" hidden></progress>
+  <progress id="progress" max="7" value="1" aria-label="Level progress" hidden></progress>
   <header hidden>
     <button id="back" aria-label="Back">←</button>
     <h1 id="title"></h1>
@@ -140,7 +140,9 @@
   <!-- Die vier Schritte verwenden dieselbe Kopfzeile. -->
   <section id="scene" class="stage" hidden>
     <button class="kitchen" data-go="observation">
-      <span class="sink" aria-hidden="true"><i></i><b></b><em></em></span>
+      <span class="opening"><span class="sink" aria-hidden="true"><i></i><b></b><em></em></span>
+        <span class="player"></span><span class="roommate"></span>
+      </span>
       <strong>The Dirty Dishes</strong>
       <span>You and your roommate agreed that everyone would clean their own dishes after eating. When you enter the kitchen, you see several dirty plates, cups and pans in the sink.</span>
       <span class="primary">Continue →</span>
@@ -154,41 +156,56 @@
     <div class="feedback" aria-live="polite"></div>
   </section>
 
-  <section id="feelingIntro" class="stage" hidden>
-    <button class="character" data-go="feelings">Tap to explore</button>
-    <p class="prompt">How does it make you feel?</p>
-  </section>
   <section id="feelings" class="stage" hidden>
-    <p class="question">Choose up to three feelings.</p>
+    <p class="question">How do you feel? Pick up to three.</p>
     <div class="cloud"></div>
-    <div class="actions"><span role="status"></span><button class="primary" data-go="needIntro">Continue →</button></div>
-  </section>
-  <section id="needIntro" class="stage" hidden>
-    <button class="character" data-go="needs">Tap to explore</button>
-    <p class="prompt">What do you need in this situation?</p>
+    <div class="actions"><div class="player"></div><span role="status"></span><button class="primary" id="gather">Continue →</button></div>
   </section>
   <section id="needs" class="stage" hidden>
-    <p class="question">Choose up to three needs.</p>
-    <div class="cloud"></div>
-    <div class="actions"><span role="status"></span><button class="primary" data-go="requestIntro">Continue →</button></div>
-  </section>
-  <section id="requestIntro" class="stage" hidden>
-    <button class="character" data-go="request">Tap to explore</button>
-    <p class="prompt">How could you express your request?</p>
+    <div class="thought">
+      <svg viewBox="0 0 360 300" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M22 122C-8 71 42 23 91 40C104 0 166 -5 193 28C233 -9 304 17 300 59C354 48 373 114 341 147C378 194 339 252 288 244C271 298 202 301 170 269C119 309 54 280 56 239C-3 238 -10 157 22 122Z"/>
+      </svg>
+      <strong id="sentence"></strong>
+      <button id="choose" aria-expanded="false" aria-controls="picker"></button>
+      <div id="picker" hidden>
+        <input id="search" type="search" placeholder="Search suggestions" aria-label="Search suggestions">
+        <div id="options"></div>
+      </div>
+    </div>
+    <div class="under">
+      <div class="player"></div>
+      <button id="tip"><span></span>Hint</button>
+      <p id="advice" hidden></p>
+      <button class="primary" data-go="request" disabled>Continue →</button>
+    </div>
   </section>
   <section id="request" class="stage" hidden>
-    <p class="question">Which request gives your roommate a clear choice?</p>
-    <div class="answers"></div>
-    <div class="feedback" aria-live="polite"></div>
+    <div class="pair"><p>What would you like to ask?<small>Slide each column to build your request.</small></p><div class="player"></div></div>
+    <div id="wheels"></div>
+    <strong id="preview" aria-live="polite"></strong>
+    <div class="pair"><div class="roommate"></div><button class="primary" id="confirmRequest">Continue →</button></div>
   </section>
-
-  <section id="summary" class="panel" hidden>
-    <div class="mascot"></div>
-    <h2>Level completed!</h2>
-    <dl id="results"></dl>
-    <blockquote id="message"></blockquote>
-    <button class="primary" data-go="reflection">Continue to reflection →</button>
+  <section id="talk" hidden>
+    <button id="speech" aria-live="polite"></button>
+    <div id="cast"></div>
   </section>
+  <section id="ending" hidden>
+    <div id="exchange"></div>
+    <div id="finalCast"></div>
+  </section>
+  <aside id="sheet" hidden>
+    <button id="exit" aria-label="Return to map" data-go="map">×</button>
+    <button id="handle"><span id="outcome"></span></button>
+    <div id="review">
+      <div id="ring"><strong></strong></div>
+      <h2>Your answers</h2>
+      <div id="answers"></div>
+      <button id="repeat">Repeat Level</button>
+      <button id="learn">NVC Learning</button>
+      <button class="primary" data-go="reflection">Continue to Reflection</button>
+    </div>
+  </aside>
   <section id="reflection" class="panel" hidden>
     <h2>Any thoughts?</h2>
     <label for="notes">How would you normally react in this situation? Would you do anything differently now?</label>
@@ -216,6 +233,7 @@
     <button class="primary" data-go="home">Done</button>
   </section>
   <section id="resources" class="panel" hidden>
+    <div id="lesson" hidden></div>
     <h2>Nonviolent Communication</h2>
     <p>Use these four steps to share your experience and make space for the other person to respond.</p>
     <dl>

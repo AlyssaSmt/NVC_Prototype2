@@ -201,19 +201,6 @@ nav i::before, nav i::after { content: ""; position: absolute }
 .sink b { left: 29%; bottom: -20%; box-shadow: inset 0 0 0 9px var(--white); background: var(--soft) }
 .sink em { position: absolute; bottom: 0; left: 62%; width: 18%; height: 38%; background: var(--ink); border-radius: 3px 3px 8px 8px; transform: rotate(12deg) }
 .sink em::after { content: ""; position: absolute; right: -40%; top: 12%; width: 38%; height: 45%; border: 4px solid var(--ink); border-radius: 0 20px 20px 0 }
-.character {
-  width: 76%; margin: auto; height: 52cqh; padding: 0; font-weight: bold;
-  background: transparent; display: grid; grid-template-rows: 1fr auto;
-  gap: 2cqh; align-content: center;
-}
-.character .animal { min-height: 0; align-self: end; max-height: 38cqh }
-.stage:has(.character) { isolation: isolate; overflow: hidden }
-.stage:has(.character)::before {
-  content: ""; position: absolute; top: 7%; left: 0; width: 32cqw; aspect-ratio: 1;
-  background: var(--shape); border-radius: 100%; filter: blur(10px); z-index: -1;
-  box-shadow: 72cqw -3cqh var(--shape), -10cqw 21cqh var(--shape), 71cqw 31cqh var(--shape), 4cqw 43cqh var(--shape), 56cqw 49cqh var(--shape);
-}
-
 /* Denkblasen mit Antworten */
 .answers { flex: 1; min-height: 315px; position: relative }
 .figure { position: absolute; width: 32%; height: 52%; top: 4%; left: 2% }
@@ -230,7 +217,7 @@ nav i::before, nav i::after { content: ""; position: absolute }
   border-radius: 50%; left: -14px; top: 43%; box-shadow: -10px -9px 0 -2px var(--line);
 }
 .answers button:first-of-type::before { left: 36%; top: -16px }
-.feedback { font-size: .9em; gap: 8px }
+.feedback { flex-shrink:0; font-size: .9em; gap: 8px }
 .feedback div { display: flex; justify-content: space-evenly }
 .feedback button { padding: 8px 13px }
 .feedback button:first-child { background: var(--paper) }
@@ -260,7 +247,7 @@ nav i::before, nav i::after { content: ""; position: absolute }
 /* Zusammenfassung, Journal und weitere Seiten */
 .panel { gap: 2cqh; overflow-wrap: anywhere }
 .panel .mascot { margin: 0 auto; flex-shrink: 0 }
-#summary .mascot { width: 36cqw; zoom: .65 }
+
 .panel h2 { font-size: 1.4em; text-align: center }
 dt, article strong { font-weight: bold }
 dd + dt, article p { margin-top: 1.2cqh }
@@ -296,3 +283,118 @@ section:focus { outline: none }
   .cloud button { font-size: 11.5px }
 }
 
+
+/* Gemeinsame Farben und Figuren */
+#phone { --lavender:#d2ceff }
+#phone:has(progress:not([hidden])) { background:#e9f6fc; --soft:#fff }
+.stage [aria-pressed=true], .feedback, #advice { background:var(--lavender); color:var(--ink) }
+.player, .roommate { height:16cqh; width:27%; flex:none }
+.player svg, .roommate svg, .cast svg { width:100%; height:100%; display:block }
+#feelings .actions { min-height:11cqh; gap:4px }
+.actions .player { height:11cqh; width:19% }
+.actions button { padding:11px 14px }
+#feelings .cloud { min-height:min(119cqw,55cqh); max-width:46cqh; width:96cqw; align-self:center }
+#feelings .cloud button { font-size:clamp(12px,min(3.55cqw,2cqh),16px) }
+#feelings .cloud button:nth-child(6) { left:40%; top:66%; width:31% }
+#feelings .cloud button:nth-child(10) { left:12%; width:21% }
+#feelings .cloud button:nth-child(7) { left:81%; top:72% }
+#feelings .cloud button:nth-child(9) { top:89% }
+
+/* Gedankenwolke und Suche */
+.thought { position:relative; margin:0 -6%; min-height:240px; height:42cqh; flex:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.6cqh; text-align:center; z-index:1 }
+.thought svg { position:absolute; inset:0; width:100%; height:100%; fill:white; stroke:#53647a; stroke-width:2.5; z-index:-1 }
+.thought strong { width:77%; line-height:1.25; font-size:min(4.5cqw,2.4cqh) }
+.thought::before,.thought::after { content:""; position:absolute; border:2px solid #53647a; background:white; width:9%; height:7%; border-radius:50%; top:94%; left:31% }
+.thought::after { width:5%; height:4%; left:23%; top:104% }
+#choose { background:var(--lavender); width:65% }
+#picker { position:absolute; top:48%; width:76%; background:white; box-shadow:0 6px 26px #30385b33; padding:6px; border-radius:14px; z-index:2 }
+#search { width:100%; height:42px; border:1px solid var(--line); border-radius:10px; padding:8px; font-size:16px }
+#options { max-height:21cqh; overflow:auto; overscroll-behavior:contain }
+#options button { display:block; text-align:left; width:100%; border-radius:8px; padding:9px; font-size:.94em }
+#options button:hover { background:#ebe9ff }
+.under { flex:1; position:relative; min-height:173px; display:flex; align-items:end; justify-content:space-between }
+.under .player { height:26cqh; max-height:90%; width:40% }
+#tip { position:absolute; top:0; right:0; display:flex; align-items:center; background:none; padding:0 }
+#tip span { width:11cqw }
+#advice { position:absolute; top:6cqh; right:0; width:60%; padding:8px; border-radius:14px; font-size:min(3.7cqw,1.95cqh) }
+
+/* Die mittlere Zeile bleibt beim Drehen markiert */
+.pair { display:flex; justify-content:space-between; align-items:center; gap:3cqw }
+.pair small, #speech small { display:block; margin-top:1cqh }
+#request { justify-content:space-between }
+#request .pair:last-child { align-items:end }
+#wheels { --row:clamp(62px,8cqh,78px); display:grid; grid-template-columns:34fr 24fr 42fr; margin:0 -4cqw; gap:1cqw }
+#wheels > div { min-width:0 }
+#wheels button { display:block; width:100%; padding:2px; min-height:32px; font-weight:bold; background:none }
+.reel { height:calc(3 * var(--row)); overflow-y:auto; scrollbar-width:none; scroll-snap-type:y mandatory; overscroll-behavior:contain; user-select:none; background:linear-gradient(white 33.33%,var(--lavender) 33.33% 66.67%,white 66.67%); border-radius:12px; mask-image:linear-gradient(#0008 20%,black 36% 64%,#0008 80%) }
+.reel button { height:var(--row); scroll-snap-align:center; font-size:clamp(12px,3.8cqw,16px); line-height:1.12; cursor:grab }
+#preview { text-align:center; min-height:3em }
+#lesson span { width:20%; flex:none }
+
+/* Begegnung in der Küche */
+#speech,#exchange { position:absolute; inset:4% 5% auto; text-align:center }
+#speech { border-radius:25px 25px 25px 0; padding:6%; width:90% }
+#speech strong,#exchange p { display:block; animation:appear .32s }
+#exchange p { background:white; border-radius:18px 18px 0 18px; padding:2%; margin:0 0 1.2cqh 7%; font-size:.91em }
+#exchange p+p { margin:0 7% 1cqh 0; border-radius:18px 18px 18px 0 }
+.cast { position:absolute; inset:34% 0 8%; cursor:pointer }
+#finalCast { inset:32% 0 26%; cursor:auto }
+.cast .sink { display:block; margin:auto; opacity:.47; height:56%; width:70% }
+.cast > div { position:absolute; bottom:0; width:33%; height:100%; animation:appear .45s }
+.left { left:16% }
+.right { right:16% }
+.together .left { left:21% }
+.together .right { right:21% }
+.apart .left { width:42%; z-index:1 }
+.apart .right { height:68%; bottom:27%; right:19%; opacity:.8 }
+.cast .guide,.cast .friend { width:18%; height:32%; left:0 }
+.cast .friend { left:auto; right:0 }
+.together .guide,.together .friend { animation:float .6s 5 }
+
+/* Verschiebbares Ergebnisblatt */
+#sheet { position:absolute; bottom:0; width:100%; z-index:3; border-radius:26px 26px 0 0; background:var(--lavender); transition:height .3s ease; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 -6px 24px #35476b12 }
+#sheet:not([data-state="2"]),#handle { touch-action:none; user-select:none; cursor:grab }
+#handle,#exit { background:none; font-weight:bold }
+#handle { flex:none; min-height:10cqh; padding:2cqh 0 1cqh; font-size:clamp(14px,4cqw,18px) }
+#handle::before { content:""; display:block; width:6cqw; height:6cqw; border:solid currentColor; border-width:5px 5px 0 0; transform:rotate(-45deg); margin:1cqh auto 0 }
+#exit { position:absolute; top:4px; left:3%; font-size:26px; z-index:1 }
+#sheet.arriving { animation:rise .4s }
+@keyframes rise { from { transform:translateY(100%) } }
+#sheet[data-state="0"] #handle { height:100% }
+#sheet[data-state="2"] #handle { min-height:48px; padding:0 }
+#sheet[data-state="2"] #handle::before { transform:rotate(135deg); margin:-10px auto 0; width:15px; height:15px; border-width:3px 3px 0 0 }
+#sheet[data-state="2"] #outcome,#sheet:not([data-state="1"]) #ring { display:none }
+#review { padding:0 6% 4cqh; overflow:hidden; text-align:center }
+#sheet[data-state="2"] #review { overflow:auto; overscroll-behavior:contain }
+#ring { width:20cqh; aspect-ratio:1; border-radius:50%; background:conic-gradient(var(--ink) var(--score),#ffffff66 0); padding:1.7cqh; margin:1cqh auto 2cqh }
+#ring strong { display:grid; place-items:center; border-radius:50%; background:var(--paper); height:100%; font-size:4cqh }
+#answers article { text-align:left; background:#ffffff85; margin:1.5cqh 0 }
+#review button { width:100%; margin-top:10px }
+.no-motion * { transition:none !important; animation:none !important }
+@media(max-height:700px) {
+  #request .pair > div { height:12cqh }
+  #exchange { top:1%; font-size:13px }
+  #exchange p { padding:4px; margin-bottom:4px }
+  #finalCast { top:36% }
+}
+
+/* Die Küche wird beim Gespräch wieder aufgegriffen. */
+.opening { display:block; position:relative; width:100%; height:24cqh; flex:none }
+.opening .sink { display:block; margin:auto; height:78%; width:78% }
+.opening .player,.opening .roommate { position:absolute; bottom:0; height:90%; width:34%; left:0 }
+.opening .roommate { left:auto; right:0 }
+@media (max-height:620px) {
+  .opening { height:18cqh }
+  #request .pair > div { height:10cqh }
+  #request .primary { padding:10px 15px }
+  #needs .under { min-height:152px }
+  #advice { font-size:12px; top:42px; padding:4px }
+}
+
+
+#needs:has(#picker:not([hidden])) :is(#tip,#advice,#choose) { visibility:hidden }
+.thought:has(#picker:not([hidden])) strong { position:absolute; bottom:54% }
+@media (max-height:620px) {
+  .answers { min-height:280px }
+  .feedback { font-size:12px }
+}
