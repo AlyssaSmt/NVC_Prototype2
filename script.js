@@ -105,8 +105,47 @@ byId("back").onclick = () => {
   else showScreen(steps[index - 1]);
 };
 
+// Die SVG-Bausteine stammen aus index.html. Nur feste Namen werden eingesetzt.
+const reactions = ["happy", "thinking", "surprised", "confused", "encouraging"];
+
+function showMascot(place, animal, mood) {
+  const host = document.querySelector(place);
+  let mouth = "mouth-" + mood;
+  if (mood === "happy") mouth = animal === "jackal" ? "grin" : "smile";
+  const label = animal === "jackal" ? "Jackal" : "Giraffe";
+  const preview = host.classList.contains("mascot") && host.tagName === "BUTTON";
+  if (preview) {
+    host.setAttribute("aria-label", label + " is " + mood + ". Show next expression");
+    host.onclick = () => {
+      const next = (reactions.indexOf(mood) + 1) % reactions.length;
+      showMascot(place, animal, reactions[next]);
+    };
+  }
+  const oldDrawing = host.querySelector("svg");
+  if (oldDrawing) oldDrawing.remove();
+  host.insertAdjacentHTML("afterbegin", `
+    <svg class="animal ${animal} ${mood}" viewBox="0 0 200 220"
+         role="img" aria-label="${label} is ${mood}" aria-hidden="${preview}"
+         fill="none" stroke="#48383a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#${animal}-body"/>
+      <g class="animal-head">
+        <use href="#${animal}-head"/>
+        <use class="eyes" href="#eyes-${mood}"/>
+        <use href="#${mouth}"/>
+      </g>
+    </svg>`);
+}
+
+showMascot("#home .mascot", "giraffe", "happy");
+showMascot("#profile .mascot", "jackal", "happy");
+showMascot("#summary .mascot", "giraffe", "encouraging");
+showMascot("#feelingIntro .character", "jackal", "surprised");
+showMascot("#needIntro .character", "giraffe", "thinking");
+showMascot("#requestIntro .character", "giraffe", "encouraging");
+
 // Die Karte beginnt unten links.
 function drawMap() {
+  showMascot("#map .mascot", "jackal", chapter === 1 ? "happy" : "thinking");
   byId("chapter").textContent = "Chapter " + chapter;
   byId("hint").textContent = chapter > 1 ? "Preview" : data.completed ? "Play again?" : "Start at 1!";
   const path = byId("path");
@@ -127,7 +166,10 @@ function drawMap() {
     }
     button.onclick = () => {
       if (open) startLevel();
-      else byId("hint").textContent = "Coming soon";
+      else {
+        byId("hint").textContent = "Coming soon";
+        showMascot("#map .mascot", "jackal", "surprised");
+      }
     };
     path.append(button);
     if (number < 6) {
@@ -167,6 +209,7 @@ function drawAnswers(name) {
   const figure = document.createElement("div");
   figure.className = "figure";
   area.append(figure);
+  showMascot("#" + name + " .figure", name === "observation" ? "jackal" : "giraffe", "thinking");
   questions[name].answers.forEach((text, index) => {
     const button = document.createElement("button");
     button.textContent = text;
@@ -178,6 +221,9 @@ function drawAnswers(name) {
 }
 
 function selectAnswer(name, index) {
+  const animal = name === "observation" ? "jackal" : "giraffe";
+  const mood = index === questions[name].best ? "encouraging" : "confused";
+  showMascot("#" + name + " .figure", animal, mood);
   choices[name] = questions[name].answers[index];
   byId(name).querySelectorAll(".answers button").forEach((button, i) => {
     button.setAttribute("aria-pressed", i === index);

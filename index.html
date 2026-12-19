@@ -8,6 +8,95 @@
   <script defer src="./script.js"></script>
 </head>
 <body>
+  <!-- Wiederverwendbare Körper, Köpfe und Gesichtsausdrücke -->
+  <svg class="animal-parts" width="0" height="0" aria-hidden="true">
+    <defs>
+      <g id="giraffe-body" fill="#f3c477">
+        <path d="M124 183Q163 192 155 155" fill="none"/>
+        <path d="M155 161Q139 151 157 137Q169 154 155 161" fill="#985a43"/>
+        <path d="M113 111Q144 128 129 139Q149 154 125 162L108 155Z" fill="#a66443"/>
+        <path d="M80 118L77 158Q50 171 62 196Q51 211 84 207L121 207Q151 210 139 196Q146 168 124 157L121 116Z"/>
+        <path fill="#ba7249" stroke="none" d="M77 144q14 -6 15 5t-15 9M123 155q-16 -5 -12 7t20 4M61 178q14 -4 13 7t-13 9"/>
+        <path d="M84 171Q77 210 90 210Q101 211 100 191Q99 211 111 210Q124 210 117 172" fill="#ffdb95"/>
+        <path d="M81 199h19q0 12 -10 12t-9 -12M101 199h19q1 12 -9 12t-10 -12" fill="#895546"/>
+        <path d="M78 171Q61 164 48 177L60 181L58 191Q80 185 84 172M77 163Q96 173 125 162L127 174Q104 185 74 174Z" fill="#79b9ad"/>
+      </g>
+      <g id="giraffe-ear">
+        <path d="M53 62Q37 37 10 43Q11 75 48 77Z"/>
+        <path d="M43 69Q35 53 20 53Q25 68 43 69" fill="#e69478" stroke="none"/>
+        <path d="M70 46L65 23Q51 20 57 10Q65 0 76 9Q83 16 75 23L83 43Z"/>
+        <path d="M65 23Q51 20 57 10Q65 0 76 9Q83 16 75 23Z" fill="#9e6347"/>
+      </g>
+      <g id="giraffe-head" fill="#f5ca7f">
+        <use href="#giraffe-ear"/>
+        <use href="#giraffe-ear" transform="translate(200) scale(-1 1)"/>
+        <path d="M42 84Q39 35 93 36Q82 27 91 26Q103 26 109 36Q128 23 119 39Q159 45 158 85C172 124 142 142 99 142S27 121 42 84Z"/>
+        <path fill="#be744b" stroke="none" d="M45 79Q46 57 63 50Q79 63 61 74ZM154 79Q156 66 138 51Q121 60 136 74ZM83 46Q96 39 111 46Q107 61 96 60Q86 59 83 46"/>
+        <path fill="#ef9980" stroke="none" d="M44 107a13 7 0 1 0 26 0a13 7 0 1 0 -26 0M130 107a13 7 0 1 0 26 0a13 7 0 1 0 -26 0"/>
+        <path d="M100 104C68 98 50 119 62 138C74 156 129 156 140 136C149 115 131 100 100 104Z" fill="#ffdfb4"/>
+        <path d="M79 117l3 2M121 117l-3 2" stroke-width="5"/>
+      </g>
+
+      <!-- Schabrackenschakal mit dunklem Rücken und schwarzer Schwanzspitze -->
+      <g id="jackal-body" fill="#d69c71">
+        <path d="M118 177Q145 166 161 180Q174 193 191 190Q180 213 149 208L117 201Z"/>
+        <path d="M155 207L163 199L153 198L166 193L159 188L161 180Q174 193 191 190Q181 210 155 207Z" fill="#495158"/>
+        <path d="M85 126Q63 149 64 178Q41 209 77 207H127Q154 207 140 186Q142 143 115 124Z"/>
+        <path d="M103 130Q135 128 140 185L129 177L129 186L111 173Z" fill="#52595d"/>
+        <path d="M124 158l2 5M132 162l1 5M121 167l1 4" stroke="#b6b4a9" stroke-width="3"/>
+        <path d="M73 144Q62 173 97 195L97 186L105 190L119 147Z" fill="#fff1d9" stroke="none"/>
+        <path d="M78 177L76 199Q68 212 92 210L95 185M109 179L106 198Q98 212 123 210L123 180"/>
+        <path d="M77 197L94 197L92 210Q68 212 77 197M106 197L123 197V210Q98 212 106 197" fill="#fff1d9"/>
+        <path d="M78 155Q51 149 44 168L55 166L54 178Q69 177 80 159M68 140Q90 155 127 138L131 152L93 172L65 152Z" fill="#dc8069"/>
+      </g>
+      <g id="jackal-ear">
+        <path d="M47 85Q19 59 30 9Q37 -5 76 54Z" fill="#53585b"/>
+        <path d="M50 72Q34 51 37 23Q56 38 66 58Z" stroke="none" fill="#e69f89"/>
+      </g>
+      <g id="jackal-head" fill="#cca47c">
+        <use href="#jackal-ear"/>
+        <use href="#jackal-ear" transform="translate(200) scale(-1 1)"/>
+        <path d="M45 84Q50 56 85 48L78 39Q98 39 105 48L117 40L115 49Q147 54 155 85Q160 101 148 110Q130 120 117 140Q101 161 82 140Q68 120 52 110Q40 101 45 84Z"/>
+        <path d="M53 71Q61 55 87 50L83 43Q98 43 104 51L113 46L111 52Q134 54 146 72Q121 60 108 85L100 105L91 84Q77 62 53 71" fill="#776e62" stroke="none"/>
+        <path d="M47 95Q59 107 81 104Q100 124 119 104Q144 109 153 95Q154 104 146 109Q130 118 115 139Q100 157 84 139Q69 118 54 109Q46 104 47 95" fill="#fff0d9" stroke="none"/>
+        <path d="M83 100Q84 113 89 119M117 100Q116 113 111 119" fill="none" stroke="#99674c" stroke-width="2.5"/>
+        <path d="M88 115Q100 111 112 115Q114 120 100 126Q86 120 88 115" fill="#39383d"/>
+        <path d="M96 117h5" stroke="white" stroke-width="2"/>
+      </g>
+
+      <g id="bright-eye">
+        <ellipse rx="8" ry="11" fill="#393339" stroke="none"/>
+        <circle cx="-2" cy="-4" r="3" fill="white" stroke="none"/>
+      </g>
+      <g id="eyes-happy">
+        <use href="#bright-eye" x="73" y="90"/><use href="#bright-eye" x="127" y="90"/>
+        <path d="M62 75q6 -6 13 -4M121 72q8 -3 15 2"/>
+      </g>
+      <g id="eyes-thinking">
+        <use href="#bright-eye" x="78" y="86"/><use href="#bright-eye" x="132" y="86"/>
+        <path d="M62 77l15 -4M119 69q10 -8 19 0"/>
+      </g>
+      <g id="eyes-surprised">
+        <circle cx="73" cy="90" r="13" fill="white"/><circle cx="127" cy="90" r="13" fill="white"/>
+        <use href="#bright-eye" x="73" y="90"/><use href="#bright-eye" x="127" y="90"/>
+        <path d="M65 69q7 -9 15 -3M120 66q8 -6 15 3"/>
+      </g>
+      <g id="eyes-confused">
+        <path d="M61 67q8 -7 17 2M119 77l16 -5M117 88q10 -5 19 0"/>
+        <use href="#bright-eye" x="72" y="88"/>
+        <circle cx="126" cy="92" r="5" fill="#393339"/>
+      </g>
+      <g id="eyes-encouraging">
+        <path d="M62 93Q73 75 83 93M118 93Q128 75 138 93" stroke-width="6"/>
+      </g>
+      <path id="smile" d="M88 129Q100 142 112 129"/>
+      <path id="grin" d="M90 130Q105 137 117 124M114 122l6 4"/>
+      <path id="mouth-thinking" d="M97 134q7 -5 13 -2"/>
+      <ellipse id="mouth-surprised" cx="100" cy="134" rx="5" ry="6" fill="#724549"/>
+      <path id="mouth-confused" d="M89 133q6 -6 12 -1t11 -2"/>
+      <path id="mouth-encouraging" d="M87 128Q100 132 113 128Q102 153 87 128Z" fill="#ee998c"/>
+    </defs>
+  </svg>
 <main id="phone">
   <!-- Die Statusleiste ist nur Teil des Handyrahmens. -->
   <div class="status" aria-hidden="true"><span>9:30</span><i></i><b></b></div>
@@ -22,7 +111,7 @@
   <section id="home" aria-label="Story Mode">
     <button class="menu" data-go="settings" aria-label="Settings"><i></i></button>
     <button class="tab" data-go="journal">Journal <span aria-hidden="true">→</span></button>
-    <div class="mascot" aria-hidden="true"><i></i></div>
+    <button class="mascot"></button>
     <button class="overview" data-go="map">
       <small>Chapter 1</small>
       Chapter Overview
@@ -38,7 +127,7 @@
 
   <section id="map" aria-label="Level map" hidden>
     <button class="map-home" data-go="home">Home</button>
-    <div class="mascot" aria-hidden="true"><i></i></div>
+    <div class="mascot"></div>
     <p id="hint" role="status"></p>
     <div id="path"></div>
     <div class="selector">
@@ -94,7 +183,7 @@
   </section>
 
   <section id="summary" class="panel" hidden>
-    <div class="mascot" aria-hidden="true"><i></i></div>
+    <div class="mascot"></div>
     <h2>Level completed!</h2>
     <dl id="results"></dl>
     <blockquote id="message"></blockquote>
@@ -113,7 +202,7 @@
   <!-- Weitere Seiten -->
   <section id="journal" class="panel" hidden><div id="entries"></div></section>
   <section id="profile" class="panel" hidden>
-    <div class="mascot" aria-hidden="true"><i></i></div>
+    <button class="mascot"></button>
     <h2>Your progress</h2>
     <p>Levels completed <strong id="completed"></strong></p>
     <p>Saved journal entries <strong id="count"></strong></p>
