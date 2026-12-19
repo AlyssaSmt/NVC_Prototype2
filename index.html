@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NVC · Story Mode</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./script.js"></script>
+</head>
+<body>
+<main id="phone">
+  <!-- Die Statusleiste ist nur Teil des Handyrahmens. -->
+  <div class="status" aria-hidden="true"><span>9:30</span><i></i><b></b></div>
+  <div class="tracks" aria-hidden="true"><i></i><i></i><i></i></div>
+  <progress id="progress" max="8" value="1" aria-label="Level progress" hidden></progress>
+  <header hidden>
+    <button id="back" aria-label="Back">←</button>
+    <h1 id="title"></h1>
+    <button data-go="home">Home</button>
+  </header>
+
+  <section id="home" aria-label="Story Mode">
+    <button class="menu" data-go="settings" aria-label="Settings"><i></i></button>
+    <button class="tab" data-go="journal">Journal <span aria-hidden="true">→</span></button>
+    <div class="mascot" aria-hidden="true"><i></i></div>
+    <button class="overview" data-go="map">
+      <small>Chapter 1</small>
+      Chapter Overview
+      <span class="segments" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
+    <button class="primary story" data-go="map">Continue with the story <span aria-hidden="true">→</span></button>
+    <nav>
+      <button data-go="profile"><i class="person"></i>Profile</button>
+      <button data-go="home" aria-current="page"><i class="book"></i>Story Mode</button>
+      <button data-go="resources"><i class="page"></i>Resources</button>
+    </nav>
+  </section>
+
+  <section id="map" aria-label="Level map" hidden>
+    <button class="map-home" data-go="home">Home</button>
+    <div class="mascot" aria-hidden="true"><i></i></div>
+    <p id="hint" role="status"></p>
+    <div id="path"></div>
+    <div class="selector">
+      <button id="previous" aria-label="Previous chapter">◀</button>
+      <h1 id="chapter" aria-live="polite"></h1>
+      <button id="next" aria-label="Next chapter">▶</button>
+    </div>
+  </section>
+
+  <!-- Die vier Schritte verwenden dieselbe Kopfzeile. -->
+  <section id="scene" class="stage" hidden>
+    <button class="kitchen" data-go="observation">
+      <span class="sink" aria-hidden="true"><i></i><b></b><em></em></span>
+      <strong>The Dirty Dishes</strong>
+      <span>You and your roommate agreed that everyone would clean their own dishes after eating. When you enter the kitchen, you see several dirty plates, cups and pans in the sink.</span>
+      <span class="primary">Continue →</span>
+    </button>
+    <p class="prompt">Observe what is happening.</p>
+  </section>
+
+  <section id="observation" class="stage" hidden>
+    <p class="question">Which statement describes what happened without judging your roommate?</p>
+    <div class="answers"></div>
+    <div class="feedback" aria-live="polite"></div>
+  </section>
+
+  <section id="feelingIntro" class="stage" hidden>
+    <button class="character" data-go="feelings">Tap to explore</button>
+    <p class="prompt">How does it make you feel?</p>
+  </section>
+  <section id="feelings" class="stage" hidden>
+    <p class="question">Choose up to three feelings.</p>
+    <div class="cloud"></div>
+    <div class="actions"><span role="status"></span><button class="primary" data-go="needIntro">Continue →</button></div>
+  </section>
+  <section id="needIntro" class="stage" hidden>
+    <button class="character" data-go="needs">Tap to explore</button>
+    <p class="prompt">What do you need in this situation?</p>
+  </section>
+  <section id="needs" class="stage" hidden>
+    <p class="question">Choose up to three needs.</p>
+    <div class="cloud"></div>
+    <div class="actions"><span role="status"></span><button class="primary" data-go="requestIntro">Continue →</button></div>
+  </section>
+  <section id="requestIntro" class="stage" hidden>
+    <button class="character" data-go="request">Tap to explore</button>
+    <p class="prompt">How could you express your request?</p>
+  </section>
+  <section id="request" class="stage" hidden>
+    <p class="question">Which request gives your roommate a clear choice?</p>
+    <div class="answers"></div>
+    <div class="feedback" aria-live="polite"></div>
+  </section>
+
+  <section id="summary" class="panel" hidden>
+    <div class="mascot" aria-hidden="true"><i></i></div>
+    <h2>Level completed!</h2>
+    <dl id="results"></dl>
+    <blockquote id="message"></blockquote>
+    <button class="primary" data-go="reflection">Continue to reflection →</button>
+  </section>
+  <section id="reflection" class="panel" hidden>
+    <h2>Any thoughts?</h2>
+    <label for="notes">How would you normally react in this situation? Would you do anything differently now?</label>
+    <textarea id="notes" placeholder="Write your reflection…"></textarea>
+    <p role="status" id="saved"></p>
+    <button class="primary" id="save">Save to Journal</button>
+    <button data-go="map">Skip</button>
+    <button data-go="map">Return to Map</button>
+  </section>
+
+  <!-- Weitere Seiten -->
+  <section id="journal" class="panel" hidden><div id="entries"></div></section>
+  <section id="profile" class="panel" hidden>
+    <div class="mascot" aria-hidden="true"><i></i></div>
+    <h2>Your progress</h2>
+    <p>Levels completed <strong id="completed"></strong></p>
+    <p>Saved journal entries <strong id="count"></strong></p>
+    <button data-go="journal">Open Journal</button>
+    <button class="primary" data-go="map">Story Mode →</button>
+  </section>
+  <section id="settings" class="panel" hidden>
+    <label>Animations <input type="checkbox" id="motion"></label>
+    <label>Layout guides <input type="checkbox" id="guides"></label>
+    <button id="reset">Reset progress</button>
+    <button class="primary" data-go="home">Done</button>
+  </section>
+  <section id="resources" class="panel" hidden>
+    <h2>Nonviolent Communication</h2>
+    <p>Use these four steps to share your experience and make space for the other person to respond.</p>
+    <dl>
+      <dt>1 · Observation</dt><dd>Describe what you see or hear. Leave out guesses about the other person’s intentions.</dd>
+      <dt>2 · Feeling</dt><dd>Name an emotion you notice in yourself, such as frustration or sadness.</dd>
+      <dt>3 · Need</dt><dd>Ask what matters to you behind that feeling. You might need support or fairness.</dd>
+      <dt>4 · Request</dt><dd>Ask for a specific action and say when it would help. Be open to hearing a “no”.</dd>
+    </dl>
+    <button class="primary" data-go="map">Practice in Story Mode →</button>
+  </section>
+  <small id="warning" role="alert" hidden>Storage unavailable. Changes last only during this visit.</small>
+</main>
+</body>
+</html>
